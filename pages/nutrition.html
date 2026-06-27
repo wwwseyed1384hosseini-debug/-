@@ -1,0 +1,83 @@
+<div id="page-nutrition" class="page active">
+    <h2 style="margin-bottom:20px;">🥗 کتابخانه غذاها و تغذیه</h2>
+    
+    <!-- جستجو -->
+    <div class="card" style="margin-bottom:16px;">
+        <input class="input" id="foodSearch" placeholder="🔍 جستجو در میان غذاها..." oninput="if(typeof NutritionModule !== 'undefined') NutritionModule.render()">
+        <p style="margin-top:8px;color:var(--text2);font-size:0.85rem;">
+            تعداد کل غذاها: <span id="foodCount">0</span>
+        </p>
+    </div>
+    
+    <!-- لیست غذاها -->
+    <div id="foodList">
+        <div class="card" style="text-align:center;color:var(--text2);">
+            <p>در حال بارگذاری غذاها...</p>
+        </div>
+    </div>
+    
+    <!-- ثبت مصرف روزانه -->
+    <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:12px;">📋 مصرف امروز</h3>
+        <div id="dailyFoodLog">
+            <p style="color:var(--text2);">هنوز غذایی ثبت نشده است.</p>
+        </div>
+    </div>
+    
+    <!-- افزودن غذای جدید -->
+    <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:12px;">➕ افزودن غذای جدید</h3>
+        <input class="input" id="newFoodName" placeholder="نام غذا را وارد کنید...">
+        <div style="display:flex;gap:8px;">
+            <input class="input" id="newFoodCal" type="number" placeholder="کالری (در ۱۰۰ گرم)" style="flex:1;">
+            <input class="input" id="newFoodProtein" type="number" placeholder="پروتئین (گرم)" style="flex:1;">
+        </div>
+        <div style="display:flex;gap:8px;">
+            <input class="input" id="newFoodCarbs" type="number" placeholder="کربوهیدرات (گرم)" style="flex:1;">
+            <input class="input" id="newFoodFat" type="number" placeholder="چربی (گرم)" style="flex:1;">
+        </div>
+        <button class="btn" onclick="addNewFood()" style="margin-top:8px;">افزودن غذا</button>
+    </div>
+</div>
+
+<script>
+// تابع افزودن غذای جدید
+function addNewFood() {
+    const name = document.getElementById('newFoodName').value.trim();
+    const cal = parseInt(document.getElementById('newFoodCal').value);
+    const protein = parseFloat(document.getElementById('newFoodProtein').value) || 0;
+    const carbs = parseFloat(document.getElementById('newFoodCarbs').value) || 0;
+    const fat = parseFloat(document.getElementById('newFoodFat').value) || 0;
+    
+    if (!name || !cal) {
+        alert('لطفاً نام و کالری غذا را وارد کنید.');
+        return;
+    }
+    
+    if (typeof NutritionModule !== 'undefined' && NutritionModule.customFoods) {
+        NutritionModule.customFoods.push({
+            name: name,
+            cal: cal,
+            protein: protein,
+            carbs: carbs,
+            fat: fat
+        });
+        localStorage.setItem('custom_foods', JSON.stringify(NutritionModule.customFoods));
+        document.getElementById('newFoodName').value = '';
+        document.getElementById('newFoodCal').value = '';
+        document.getElementById('newFoodProtein').value = '';
+        document.getElementById('newFoodCarbs').value = '';
+        document.getElementById('newFoodFat').value = '';
+        NutritionModule.render();
+        alert('✅ غذا با موفقیت اضافه شد!');
+    }
+}
+
+// لود اولیه
+if (typeof NutritionModule !== 'undefined') {
+    setTimeout(function() {
+        NutritionModule.init();
+        NutritionModule.render();
+    }, 200);
+}
+</script>

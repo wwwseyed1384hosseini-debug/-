@@ -1,0 +1,166 @@
+<div id="page-coach" class="page active">
+    <h2 style="margin-bottom:20px;">🤖 دستیار هوش مصنوعی</h2>
+    
+    <!-- تنظیمات API -->
+    <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:12px;">🔑 تنظیمات API</h3>
+        <p style="color:var(--text2);font-size:0.85rem;margin-bottom:12px;">
+            کلید API خود را وارد کنید. می‌توانید از DeepSeek، OpenAI یا Google Gemini استفاده کنید.
+        </p>
+        <input class="input" id="aiApiKey" placeholder="کلید API خود را وارد کنید..." type="password">
+        <select class="input" id="aiProvider" style="margin-top:8px;">
+            <option value="deepseek">DeepSeek (پیشنهادی)</option>
+            <option value="openai">OpenAI (ChatGPT)</option>
+            <option value="gemini">Google Gemini</option>
+        </select>
+        <button class="btn" onclick="saveApiKey()" style="margin-top:8px;">💾 ذخیره کلید</button>
+        <div id="apiStatus" style="margin-top:8px;font-size:0.85rem;"></div>
+    </div>
+    
+    <!-- چت با هوش مصنوعی -->
+    <div class="card">
+        <h3 style="margin-bottom:12px;">💬 گفتگو با مربی</h3>
+        <div id="aiChatBox" style="max-height:350px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">
+            <div class="chat-bubble ai">
+                <strong>🤖 مربی</strong><br>
+                سلام! من دستیار هوش مصنوعی شما هستم. هر سوالی در مورد تمرین، تغذیه یا سلامتی دارید، بپرسید.
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <input class="input" id="aiQuestion" placeholder="سوال خود را بپرسید..." style="flex:1;">
+            <button class="btn-sm" onclick="askAI()">ارسال 🤖</button>
+        </div>
+    </div>
+    
+    <!-- راهنمای دریافت کلید -->
+    <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:12px;">📌 راهنمای دریافت کلید رایگان</h3>
+        <div style="font-size:0.85rem;color:var(--text2);">
+            <p><strong>DeepSeek (پیشنهادی):</strong></p>
+            <ol style="padding-right:16px;">
+                <li>به <a href="https://platform.deepseek.com" target="_blank" style="color:var(--accent);">platform.deepseek.com</a> بروید</li>
+                <li>ثبت‌نام کنید و وارد شوید</li>
+                <li>از منوی سمت چپ، API Keys را انتخاب کنید</li>
+                <li>یک کلید جدید بسازید و کپی کنید</li>
+            </ol>
+            <br>
+            <p><strong>Google Gemini (رایگان):</strong></p>
+            <ol style="padding-right:16px;">
+                <li>به <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent);">aistudio.google.com/apikey</a> بروید</li>
+                <li>با حساب Google وارد شوید</li>
+                <li>Create API Key را بزنید</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<script>
+// لود تنظیمات API
+function loadApiSettings() {
+    const apiKey = localStorage.getItem('fitplus_apikey') || '';
+    const provider = localStorage.getItem('fitplus_apiprovider') || 'deepseek';
+    
+    const apiKeyInput = document.getElementById('aiApiKey');
+    const providerSelect = document.getElementById('aiProvider');
+    const statusDiv = document.getElementById('apiStatus');
+    
+    if (apiKeyInput) apiKeyInput.value = apiKey;
+    if (providerSelect) providerSelect.value = provider;
+    if (statusDiv) {
+        statusDiv.innerHTML = apiKey ? 
+            '<span style="color:var(--green);">✅ کلید ذخیره شده است. می‌توانید سوال بپرسید.</span>' : 
+            '<span style="color:var(--red);">❌ کلید وارد نشده است. لطفاً کلید API را وارد کنید.</span>';
+    }
+}
+
+// ذخیره کلید API
+function saveApiKey() {
+    const keyInput = document.getElementById('aiApiKey');
+    const providerSelect = document.getElementById('aiProvider');
+    
+    if (keyInput && providerSelect) {
+        const key = keyInput.value.trim();
+        const provider = providerSelect.value;
+        
+        if (key) {
+            localStorage.setItem('fitplus_apikey', key);
+            localStorage.setItem('fitplus_apiprovider', provider);
+            const statusDiv = document.getElementById('apiStatus');
+            if (statusDiv) {
+                statusDiv.innerHTML = '<span style="color:var(--green);">✅ کلید ذخیره شد</span>';
+            }
+        }
+    }
+}
+
+// ارسال سوال به هوش مصنوعی
+async function askAI() {
+    const questionInput = document.getElementById('aiQuestion');
+    const question = questionInput?.value?.trim();
+    if (!question) return;
+    
+    const apiKey = localStorage.getItem('fitplus_apikey');
+    const provider = localStorage.getItem('fitplus_apiprovider') || 'deepseek';
+    
+    if (!apiKey) {
+        alert('لطفاً ابتدا کلید API را وارد و ذخیره کنید.');
+        return;
+    }
+
+    const chatBox = document.getElementById('aiChatBox');
+    if (!chatBox) return;
+
+    // نمایش سوال کاربر
+    chatBox.innerHTML += `<div class="chat-bubble user"><strong>👤 شما</strong><br>${question}</div>`;
+    questionInput.value = '';
+    
+    // نمایش حالت انتظار
+    chatBox.innerHTML += `<div class="chat-bubble ai"><strong>🤖 مربی</strong><br>⏳ در حال فکر کردن...</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+        let url, body, headers;
+        
+        if (provider === 'gemini') {
+            url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+            body = JSON.stringify({ contents: [{ parts: [{ text: question }] }] });
+            headers = { 'Content-Type': 'application/json' };
+        } else {
+            url = provider === 'openai' ? 'https://api.openai.com/v1/chat/completions' : 'https://api.deepseek.com/v1/chat/completions';
+            body = JSON.stringify({
+                model: provider === 'openai' ? 'gpt-3.5-turbo' : 'deepseek-chat',
+                messages: [{ role: 'user', content: question }]
+            });
+            headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`
+            };
+        }
+
+        const response = await fetch(url, { method: 'POST', headers, body });
+        const data = await response.json();
+        
+        let answer;
+        if (provider === 'gemini') {
+            answer = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        } else {
+            answer = data.choices?.[0]?.message?.content;
+        }
+        
+        if (!answer) answer = 'متأسفانه پاسخی دریافت نشد. لطفاً کلید API را بررسی کنید.';
+
+        // حذف پیام "در حال فکر کردن"
+        const lastMsg = chatBox.querySelector('.chat-bubble.ai:last-child');
+        if (lastMsg) lastMsg.innerHTML = `<strong>🤖 مربی</strong><br>${answer.replace(/\n/g, '<br>')}`;
+        
+    } catch (e) {
+        const lastMsg = chatBox.querySelector('.chat-bubble.ai:last-child');
+        if (lastMsg) lastMsg.innerHTML = `<strong>🤖 مربی</strong><br>❌ خطا در ارتباط. لطفاً اتصال اینترنت و کلید API را بررسی کنید.`;
+    }
+    
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// لود اولیه
+loadApiSettings();
+</script>

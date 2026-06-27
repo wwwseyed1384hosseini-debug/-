@@ -1,0 +1,86 @@
+<div id="page-chat" class="page active">
+    <h2 style="margin-bottom:20px;">💬 پیام‌رسان</h2>
+    
+    <!-- لیست پیام‌ها -->
+    <div id="chatMessages" style="max-height:400px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">
+        <p style="color:var(--text2);text-align:center;padding:20px;">هنوز پیامی ارسال نشده است.</p>
+    </div>
+    
+    <!-- ارسال پیام -->
+    <div style="display:flex;gap:8px;">
+        <input class="input" id="chatInput" placeholder="پیام خود را بنویسید..." style="flex:1;">
+        <button class="btn-sm" onclick="sendChatMessage()">ارسال</button>
+    </div>
+    
+    <!-- دکمه پاک کردن -->
+    <button class="btn" style="background:var(--red);margin-top:8px;" onclick="clearChatMessages()">🗑️ پاک کردن همه پیام‌ها</button>
+</div>
+
+<script>
+// ارسال پیام
+function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    if (!input) return;
+    
+    const text = input.value.trim();
+    if (!text) return;
+    
+    const user = JSON.parse(localStorage.getItem('fitplus_user') || '{}');
+    const senderName = user.name || 'کاربر';
+    
+    let messages = [];
+    try {
+        messages = JSON.parse(localStorage.getItem('fitplus_messages') || '[]');
+    } catch(e) {
+        messages = [];
+    }
+    
+    messages.push({
+        text: text,
+        sender: senderName,
+        time: new Date().toLocaleTimeString('fa-IR')
+    });
+    
+    localStorage.setItem('fitplus_messages', JSON.stringify(messages));
+    input.value = '';
+    renderChatMessages();
+}
+
+// نمایش پیام‌ها
+function renderChatMessages() {
+    const container = document.getElementById('chatMessages');
+    if (!container) return;
+    
+    let messages = [];
+    try {
+        messages = JSON.parse(localStorage.getItem('fitplus_messages') || '[]');
+    } catch(e) {
+        messages = [];
+    }
+    
+    if (messages.length === 0) {
+        container.innerHTML = '<p style="color:var(--text2);text-align:center;padding:20px;">هنوز پیامی ارسال نشده است.</p>';
+        return;
+    }
+    
+    const user = JSON.parse(localStorage.getItem('fitplus_user') || '{}');
+    const currentUser = user.name || 'کاربر';
+    
+    container.innerHTML = messages.map(function(m) {
+        return '<div class="chat-bubble user"><strong>' + m.sender + '</strong> <small style="opacity:0.7;">' + m.time + '</small><br>' + m.text + '</div>';
+    }).join('');
+    
+    container.scrollTop = container.scrollHeight;
+}
+
+// پاک کردن پیام‌ها
+function clearChatMessages() {
+    if (confirm('آیا از پاک کردن همه پیام‌ها مطمئن هستید؟')) {
+        localStorage.removeItem('fitplus_messages');
+        renderChatMessages();
+    }
+}
+
+// لود اولیه
+renderChatMessages();
+</script>

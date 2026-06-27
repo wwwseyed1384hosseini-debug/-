@@ -1,0 +1,116 @@
+<div id="page-dashboard" class="page active">
+    <h2 style="margin-bottom:20px;">📊 داشبورد</h2>
+
+    <!-- کارت استریک -->
+    <div class="card" style="background:linear-gradient(135deg, #ff5e3a, #ff8a65);color:white;">
+        <h3>🔥 روزهای پیاپی تمرین</h3>
+        <div style="font-size:3.5rem;font-weight:900;" id="streakDash">0</div>
+        <p id="streakMessage">به تمرین ادامه دهید!</p>
+    </div>
+
+    <!-- کارت کمربند -->
+    <div class="card" id="beltCardDash">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:3rem;" id="beltEmoji">🥋</span>
+            <div style="flex:1;">
+                <h3 id="beltName">کمربند سفید</h3>
+                <p style="font-size:0.85rem;color:var(--text2);">امتیاز: <span id="beltPoints">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="beltProgress" style="width:0%"></div>
+                </div>
+                <small style="color:var(--text2);" id="beltNext">ارتقا به زرد با ۱۰۰ امتیاز</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- مدال‌ها -->
+    <div class="card" id="badgesCard" style="display:none;">
+        <h3 style="margin-bottom:8px;">🏅 مدال‌های من</h3>
+        <div id="badgesList" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- منوی سریع -->
+    <div class="stat-grid">
+        <div class="stat-item" onclick="window.App.navigate('exercises')">
+            <div class="value">🏋️</div>
+            <div class="label">کتابخانه حرکات</div>
+        </div>
+        <div class="stat-item" onclick="window.App.navigate('nutrition')">
+            <div class="value">🥗</div>
+            <div class="label">تغذیه و کالری</div>
+        </div>
+        <div class="stat-item" onclick="window.App.navigate('programs')">
+            <div class="value">📋</div>
+            <div class="label">برنامه‌های من</div>
+        </div>
+        <div class="stat-item" onclick="window.App.navigate('coach')">
+            <div class="value">🤖</div>
+            <div class="label">مربی هوشمند</div>
+        </div>
+    </div>
+
+    <!-- خروج -->
+    <button class="btn" onclick="Auth.logout()" style="background:#f56565;margin-top:20px;">🚪 خروج از حساب</button>
+</div>
+
+<script>
+(function() {
+    function updateDashboardUI() {
+        var user = Auth.getUser();
+        
+        // استریک
+        var streakEl = document.getElementById('streakDash');
+        if (streakEl) streakEl.textContent = (user && user.streak) ? user.streak : 0;
+        
+        // کمربند
+        var belt = Auth.getBelt();
+        var beltEmoji = document.getElementById('beltEmoji');
+        var beltName = document.getElementById('beltName');
+        var beltPoints = document.getElementById('beltPoints');
+        var beltProgress = document.getElementById('beltProgress');
+        var beltNext = document.getElementById('beltNext');
+        
+        if (beltEmoji) beltEmoji.textContent = belt.current.emoji;
+        if (beltName) beltName.textContent = 'کمربند ' + belt.current.name;
+        if (beltPoints) beltPoints.textContent = belt.totalPoints;
+        if (beltProgress) beltProgress.style.width = belt.progress + '%';
+        if (beltNext) {
+            if (belt.pointsToNext > 0) {
+                beltNext.textContent = 'ارتقا به ' + belt.next.name + ' با ' + belt.pointsToNext + ' امتیاز';
+            } else {
+                beltNext.textContent = '🎉 حداکثر کمربند!';
+            }
+        }
+        
+        // مدال‌ها
+        var badges = Auth.getBadges();
+        var badgesCard = document.getElementById('badgesCard');
+        var badgesList = document.getElementById('badgesList');
+        if (badgesCard && badges.length > 0) {
+            badgesCard.style.display = 'block';
+            if (badgesList) {
+                badgesList.innerHTML = badges.map(function(b) {
+                    return '<span style="background:var(--surface2);padding:6px 12px;border-radius:20px;font-size:0.8rem;">' + b.name + '</span>';
+                }).join('');
+            }
+        }
+        
+        // پیام استریک
+        var msg = document.getElementById('streakMessage');
+        if (msg) {
+            if (user && user.streak >= 30) msg.textContent = '👑 شما یک ماه کامل تمرین کردید!';
+            else if (user && user.streak >= 7) msg.textContent = '🔥 یک هفته پیاپی! عالیه!';
+            else if (user && user.streak >= 3) msg.textContent = '💪 داری عالی پیش میری!';
+            else msg.textContent = 'به تمرین ادامه دهید!';
+        }
+    }
+    
+    // تست: اضافه کردن امتیاز نمونه (فقط برای تست)
+    // Auth.addPoints(50);
+    
+    updateDashboardUI();
+    
+    // ذخیره تابع برای فراخوانی از app.js
+    window.updateDashboardUI = updateDashboardUI;
+})();
+</script>

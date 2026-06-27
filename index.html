@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="orange">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>فیت‌پلاس | باشگاه شخصی</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon-512.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- هدر -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="header-logo">💪</div>
+            <span class="header-title">فیت‌پلاس</span>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" onclick="App.openSidebar()">☰</button>
+        </div>
+    </header>
+
+    <!-- منوی کناری -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="App.closeSidebar()">
+        <div class="sidebar" onclick="event.stopPropagation()">
+            <div class="sidebar-header">
+                <span style="font-weight:700;">منو</span>
+                <button class="sidebar-close" onclick="App.closeSidebar()">✕</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" onclick="App.navigate('dashboard');App.closeSidebar()">
+                    <span class="icon">🏠</span> خانه
+                </li>
+                <li class="sidebar-item" onclick="App.navigate('programs');App.closeSidebar()">
+                    <span class="icon">📋</span> برنامه‌های من
+                </li>
+                <li class="sidebar-item" onclick="App.navigate('nutrition');App.closeSidebar()">
+                    <span class="icon">🥗</span> تغذیه
+                </li>
+                <li class="sidebar-item" onclick="App.navigate('coach');App.closeSidebar()">
+                    <span class="icon">🤖</span> مربی هوشمند
+                </li>
+                <li class="sidebar-item" onclick="App.navigate('chat');App.closeSidebar()">
+                    <span class="icon">💬</span> پیام‌ها
+                </li>
+                <li class="sidebar-item" onclick="App.navigate('settings');App.closeSidebar()">
+                    <span class="icon">⚙️</span> تنظیمات
+                </li>
+            </ul>
+            
+            <!-- تم‌ها -->
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.05);">
+                <p style="color:var(--text2);font-size:0.8rem;margin-bottom:8px;">🎨 انتخاب تم</p>
+                <div class="theme-switcher">
+                    <div class="theme-dot orange active" onclick="App.setTheme('orange')"></div>
+                    <div class="theme-dot blue" onclick="App.setTheme('blue')"></div>
+                    <div class="theme-dot green" onclick="App.setTheme('green')"></div>
+                    <div class="theme-dot purple" onclick="App.setTheme('purple')"></div>
+                    <div class="theme-dot pink" onclick="App.setTheme('pink')"></div>
+                    <div class="theme-dot gold" onclick="App.setTheme('gold')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="main-content">
+        <div id="page-content"></div>
+    </div>
+
+    <script src="js/data/exercises.js"></script>
+    <script src="js/data/foods.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/chat.js"></script>
+    <script src="js/modules/nutrition.js"></script>
+    <script src="js/modules/programs.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

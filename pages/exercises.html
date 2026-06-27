@@ -1,0 +1,84 @@
+<div class="page active">
+    <h2 style="margin-bottom:20px;">🏋️ کتابخانه حرکات ورزشی</h2>
+    
+    <!-- جستجو و فیلتر -->
+    <div class="card" style="margin-bottom:16px;">
+        <input class="input" id="exerciseSearch" placeholder="🔍 جستجو در میان حرکات..." oninput="if(typeof ExercisesModule !== 'undefined') ExercisesModule.render()">
+        <div style="display:flex;gap:8px;margin-top:8px;">
+            <select class="input" id="filterType" onchange="if(typeof ExercisesModule !== 'undefined') ExercisesModule.render()" style="flex:1;">
+                <option value="all">همه انواع</option>
+                <option value="وزنه">با وزنه</option>
+                <option value="وزن بدن">وزن بدن</option>
+                <option value="کش">کش</option>
+                <option value="ماشین">ماشین</option>
+                <option value="کاردیو">کاردیو</option>
+            </select>
+            <select class="input" id="filterMuscle" onchange="if(typeof ExercisesModule !== 'undefined') ExercisesModule.render()" style="flex:1;">
+                <option value="all">همه عضلات</option>
+                <option value="سینه">سینه</option>
+                <option value="زیربغل">زیربغل</option>
+                <option value="پا">پا</option>
+                <option value="سرشانه">سرشانه</option>
+                <option value="جلو بازو">جلو بازو</option>
+                <option value="پشت بازو">پشت بازو</option>
+                <option value="شکم">شکم</option>
+                <option value="ساعد">ساعد</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- لیست حرکات -->
+    <div id="exerciseList"></div>
+    
+    <!-- افزودن حرکت جدید -->
+    <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:12px;">➕ افزودن حرکت جدید</h3>
+        <input class="input" id="newExerciseName" placeholder="نام حرکت را وارد کنید...">
+        <div style="display:flex;gap:8px;">
+            <select class="input" id="newExerciseType" style="flex:1;">
+                <option value="وزنه">با وزنه</option>
+                <option value="وزن بدن">وزن بدن</option>
+                <option value="کش">کش</option>
+                <option value="ماشین">ماشین</option>
+                <option value="کاردیو">کاردیو</option>
+            </select>
+            <select class="input" id="newExerciseMuscle" style="flex:1;">
+                <option value="سینه">سینه</option>
+                <option value="زیربغل">زیربغل</option>
+                <option value="پا">پا</option>
+                <option value="سرشانه">سرشانه</option>
+                <option value="جلو بازو">جلو بازو</option>
+                <option value="پشت بازو">پشت بازو</option>
+                <option value="شکم">شکم</option>
+                <option value="ساعد">ساعد</option>
+            </select>
+        </div>
+        <button class="btn" onclick="addNewExercise()" style="margin-top:8px;">افزودن حرکت</button>
+    </div>
+</div>
+
+<script>
+function addNewExercise() {
+    var name = document.getElementById('newExerciseName').value.trim();
+    var type = document.getElementById('newExerciseType').value;
+    var muscle = document.getElementById('newExerciseMuscle').value;
+    
+    if (!name) { alert('لطفاً نام حرکت را وارد کنید.'); return; }
+    
+    if (typeof ExercisesModule !== 'undefined') {
+        ExercisesModule.customExercises.push({ name: name, type: type, muscle: muscle, secondary: '', icon: '🏋️', emoji: '🆕' });
+        localStorage.setItem('custom_exercises', JSON.stringify(ExercisesModule.customExercises));
+        document.getElementById('newExerciseName').value = '';
+        ExercisesModule.render();
+        alert('✅ حرکت اضافه شد!');
+    }
+}
+
+// لود اولیه
+setTimeout(function() {
+    if (typeof ExercisesModule !== 'undefined') {
+        ExercisesModule.init();
+        ExercisesModule.render();
+    }
+}, 200);
+</script>

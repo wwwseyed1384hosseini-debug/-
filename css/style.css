@@ -1,0 +1,401 @@
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+/* ==================== تم‌ها ==================== */
+:root,
+[data-theme="orange"] {
+    --bg: #0f0f13;
+    --bg2: #1a1a24;
+    --surface: #1a1a24;
+    --surface2: #24243a;
+    --text: #f0f0f5;
+    --text2: #a0a0b5;
+    --accent: #ff5e3a;
+    --accent2: #ff8a65;
+    --green: #4caf84;
+    --red: #f56565;
+    --radius: 20px;
+    --header-bg: rgba(15,15,19,0.9);
+}
+
+[data-theme="blue"] {
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+}
+
+[data-theme="green"] {
+    --accent: #10b981;
+    --accent2: #34d399;
+}
+
+[data-theme="purple"] {
+    --accent: #8b5cf6;
+    --accent2: #a78bfa;
+}
+
+[data-theme="pink"] {
+    --accent: #ec4899;
+    --accent2: #f472b6;
+}
+
+[data-theme="gold"] {
+    --accent: #f59e0b;
+    --accent2: #fbbf24;
+}
+
+/* ==================== پایه ==================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    direction: rtl;
+}
+
+/* ==================== هدر ==================== */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.header-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.header-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ==================== منوی کناری ==================== */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.sidebar-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100%;
+    background: var(--surface);
+    z-index: 2001;
+    transition: 0.3s;
+    padding: 20px;
+    overflow-y: auto;
+    border-left: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar-overlay.open .sidebar {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 4px;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: var(--accent);
+    color: white;
+}
+
+.sidebar-item .icon {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* ==================== محتوای اصلی ==================== */
+.main-content {
+    margin-top: 64px;
+    padding: 20px;
+    min-height: calc(100vh - 64px);
+}
+
+.page {
+    display: none;
+    animation: fadeSlide 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== کارت‌ها ==================== */
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.card-glass {
+    background: rgba(26,26,36,0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.card-accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+}
+
+/* ==================== دکمه‌ها ==================== */
+.btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(255,94,58,0.3);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn-sm {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+/* ==================== ورودی‌ها ==================== */
+.input, textarea, select {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: var(--text);
+    width: 100%;
+    margin: 6px 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255,94,58,0.1);
+}
+
+/* ==================== گرید ==================== */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+/* ==================== تگ‌ها ==================== */
+.tag {
+    background: var(--surface2);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    display: inline-block;
+    margin: 2px;
+}
+
+/* ==================== چت ==================== */
+.chat-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin: 4px 0;
+    line-height: 1.6;
+}
+
+.chat-bubble.user {
+    background: var(--accent);
+    align-self: flex-end;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.ai {
+    background: var(--surface2);
+    align-self: flex-start;
+    border-bottom-right-radius: 4px;
+}
+
+/* ==================== تم سوییچر ==================== */
+.theme-switcher {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.theme-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: 0.3s;
+}
+
+.theme-dot:hover {
+    transform: scale(1.1);
+}
+
+.theme-dot.active {
+    border-color: white;
+}
+
+.theme-dot.orange { background: #ff5e3a; }
+.theme-dot.blue { background: #3b82f6; }
+.theme-dot.green { background: #10b981; }
+.theme-dot.purple { background: #8b5cf6; }
+.theme-dot.pink { background: #ec4899; }
+.theme-dot.gold { background: #f59e0b; }
+
+/* ==================== اسکرول بار ==================== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 10px; }
+
+/* ==================== ریسپانسیو ==================== */
+@media (min-width: 768px) {
+    .main-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+}

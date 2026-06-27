@@ -1,0 +1,37 @@
+<div class="page active">
+    <h2 style="margin-bottom:20px;">⚙️ تنظیمات</h2>
+    
+    <div class="card">
+        <h3 style="margin-bottom:12px;">👤 پروفایل</h3>
+        <input class="input" id="setName" placeholder="نام">
+        <input class="input" id="setAge" placeholder="سن">
+        <input class="input" id="setWeight" placeholder="وزن">
+        <button class="btn" onclick="updateProfile()">💾 بروزرسانی</button>
+    </div>
+    
+    <div class="card" style="margin-top:16px;">
+        <button class="btn" onclick="Auth.logout()" style="background:var(--red);">🚪 خروج از حساب</button>
+    </div>
+</div>
+
+<script>
+function updateProfile() {
+    var user = Auth.getUser();
+    if (user) {
+        user.name = document.getElementById('setName').value;
+        user.age = document.getElementById('setAge').value;
+        user.weight = document.getElementById('setWeight').value;
+        localStorage.setItem('fitplus_user', JSON.stringify(user));
+        alert('✅ بروزرسانی شد!');
+    }
+}
+
+(function() {
+    var user = Auth.getUser();
+    if (user) {
+        document.getElementById('setName').value = user.name || '';
+        document.getElementById('setAge').value = user.age || '';
+        document.getElementById('setWeight').value = user.weight || '';
+    }
+})();
+</script>

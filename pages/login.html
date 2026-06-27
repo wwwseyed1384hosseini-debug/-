@@ -1,0 +1,26 @@
+<div id="page-login" class="page active">
+    <h2 style="margin-bottom:20px;">🔐 ایجاد پروفایل</h2>
+    <div class="card">
+        <p style="color:var(--text2);margin-bottom:16px;">برای استفاده از برنامه، اطلاعات خود را وارد کنید.</p>
+        
+        <label style="display:block;margin-top:12px;font-size:0.9rem;">نام و نام خانوادگی *</label>
+        <input class="input" id="loginName" placeholder="مثال: علی محمدی" required>
+        
+        <label style="display:block;margin-top:12px;font-size:0.9rem;">سن *</label>
+        <input class="input" id="loginAge" type="number" placeholder="مثال: ۲۵" required>
+        
+        <label style="display:block;margin-top:12px;font-size:0.9rem;">وزن (کیلوگرم) *</label>
+        <input class="input" id="loginWeight" type="number" placeholder="مثال: ۷۵" required>
+        
+        <label style="display:block;margin-top:12px;font-size:0.9rem;">هدف *</label>
+        <select class="input" id="loginGoal">
+            <option value="">انتخاب کنید...</option>
+            <option value="کاهش وزن">کاهش وزن</option>
+            <option value="عضله‌سازی">عضله‌سازی</option>
+            <option value="افزایش استقامت">افزایش استقامت</option>
+            <option value="تناسب اندام">تناسب اندام</option>
+        </select>
+        
+        <button class="btn" onclick="window.App.register()" style="margin-top:20px;">🚀 شروع کنید</button>
+    </div>
+</div>

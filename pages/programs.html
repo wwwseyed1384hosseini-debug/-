@@ -1,0 +1,97 @@
+<div id="page-programs" class="page active">
+    <h2 style="margin-bottom:20px;">📋 برنامه‌های تمرینی من</h2>
+    
+    <!-- انتخاب روز -->
+    <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:12px;">📅 انتخاب روز</h3>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;">
+            <button class="day-btn active" onclick="ProgramsModule.selectDay('saturday', this)">شنبه</button>
+            <button class="day-btn" onclick="ProgramsModule.selectDay('sunday', this)">یکشنبه</button>
+            <button class="day-btn" onclick="ProgramsModule.selectDay('monday', this)">دوشنبه</button>
+            <button class="day-btn" onclick="ProgramsModule.selectDay('tuesday', this)">سه‌شنبه</button>
+            <button class="day-btn" onclick="ProgramsModule.selectDay('wednesday', this)">چهارشنبه</button>
+            <button class="day-btn" onclick="ProgramsModule.selectDay('thursday', this)">پنج‌شنبه</button>
+            <button class="day-btn" onclick="ProgramsModule.selectDay('friday', this)">جمعه</button>
+        </div>
+    </div>
+    
+    <!-- برنامه روز جاری -->
+    <div id="currentDayProgram">
+        <div class="card" style="text-align:center;color:var(--text2);">
+            <p>📭 برای این روز برنامه‌ای ثبت نشده است.</p>
+            <p style="font-size:0.85rem;">از بخش زیر حرکت اضافه کنید.</p>
+        </div>
+    </div>
+    
+    <!-- افزودن حرکت -->
+    <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:12px;">➕ افزودن حرکت به برنامه</h3>
+        <select class="input" id="programExerciseSelect" style="margin-bottom:8px;">
+            <option value="">انتخاب حرکت...</option>
+        </select>
+        <div style="display:flex;gap:8px;">
+            <input class="input" type="number" id="programSets" placeholder="ست" value="3" style="flex:1;">
+            <input class="input" type="number" id="programReps" placeholder="تکرار" value="10" style="flex:1;">
+        </div>
+        <input class="input" type="number" id="programRest" placeholder="استراحت (ثانیه)" value="90">
+        <button class="btn" onclick="ProgramsModule.addExercise()" style="margin-top:8px;">➕ افزودن به برنامه</button>
+    </div>
+</div>
+
+<style>
+.day-btn {
+    padding: 8px 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.7rem;
+    transition: 0.2s;
+}
+.day-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+.program-exercise-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--surface2);
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+.program-exercise-item .exercise-info {
+    flex: 1;
+}
+.program-exercise-item .exercise-sets {
+    font-size: 0.8rem;
+    color: var(--text2);
+}
+.remove-btn {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+.start-workout-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    margin-top: 8px;
+}
+</style>
